@@ -265,6 +265,9 @@ type fakeHubSpot struct {
 	// (0 = reads are consistent). Creates snapshot the schema *without* its
 	// display/required metadata, mirroring HubSpot applying those
 	// asynchronously after POST.
+	// wfv2 backs the Automation Workflows API (fake_workflow_v2_test.go).
+	wfv2 fakeWorkflowsV2
+
 	schemaReadLag int
 	schemaStale   map[string]*fakeSchemaStale // objectTypeId -> stale generation
 	schemaWrites  int                         // monotonic updatedAt source
@@ -499,6 +502,11 @@ func (f *fakeHubSpot) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// data sources hubspot_team / hubspot_role (see fake_users_test.go).
 	if len(parts) >= 3 && parts[0] == "settings" && parts[1] == "v3" && parts[2] == "users" {
 		f.usersRoute(w, r, parts[3:])
+		return
+	}
+	// automation/workflows/2027-03-beta/workflows — resource hubspot_workflow_v2.
+	if len(parts) >= 4 && parts[0] == "automation" && parts[1] == "workflows" && parts[3] == "workflows" {
+		f.workflowsV2Route(w, r, parts[4:])
 		return
 	}
 	// automation/v4/flows[/{flowId}] — resource hubspot_workflow.
