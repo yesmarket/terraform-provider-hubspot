@@ -112,6 +112,7 @@ Read these before relying on `use_hs_cli`:
   object schemas and association labels have been confirmed with a CLI
   login. Creating, updating and deleting are unverified for every resource.
   `hubspot_list`, `hubspot_list_membership`, `hubspot_workflow`,
+  `hubspot_workflow_v2`,
   `hubspot_dashboard`, `hubspot_report`, `hubspot_user`,
   `hubspot_crm_record`, `hubspot_association`, `hubspot_team`,
   `hubspot_company_currency`, `hubspot_currency`, `hubspot_pipeline_rules`,
@@ -147,6 +148,7 @@ schema and record scopes **per object type**.
 | `hubspot_list`, `hubspot_list_membership` | `crm.lists.read`, `crm.lists.write` |
 | `hubspot_dashboard`, `hubspot_report` and their data sources | `reporting.full.read` + `reporting.full.write` (or `reporting.full.admin`); the portal must be enrolled in the Analytics Reporting API beta |
 | `hubspot_workflow` / `data.hubspot_workflow` | `automation` |
+| `hubspot_workflow_v2` | `workflows.read`, `workflows.write`, `workflows.publish`, and `workflows.delete` to destroy (shown as `workflows.all.*` in some portals). Workflows that reference CRM data may also need the matching object read scopes, including the `*.sensitive.*` ones for sensitive properties |
 | `hubspot_user` | `settings.users.read`, `settings.users.write` (+ `settings.users.teams.write` to remove a user from a secondary team — HubSpot's user update cannot, so the provider uses the Teams API; + `billing-write` to assign or remove a role with a paid seat, i.e. `requires_billing_write = true`) |
 | `data.hubspot_role` | `settings.users.read` |
 | `hubspot_association` | `crm.objects.{objectType}.read` + `.write` for **both** object types of the pair (e.g. `crm.objects.contacts.*` and `crm.objects.companies.*`) |
@@ -175,6 +177,7 @@ subscription lacks the feature.
 | Pipeline rules and stage permissions (`hubspot_pipeline_rules`, `hubspot_pipeline_stage_permissions`) | **Professional/Enterprise** | Approval rules (Sales Hub Enterprise, deals) are not managed by the provider. |
 | Custom association labels (`hubspot_association_label`) | **Professional/Enterprise** | Label count per object-type pair is capped per tier. |
 | Workflows (`hubspot_workflow`) | **Professional/Enterprise** (any Hub with automation) | Workflow count caps vary by tier. The backing Automation v4 API is a **public beta**. |
+| Workflows (`hubspot_workflow_v2`) | **Professional/Enterprise** (any Hub with automation) | The backing Automation Workflows API is a **public beta**. Workflows still in the legacy builder are not visible to it. |
 | API request volume (all resources) | All tiers | Free/Starter: 100 requests per 10s and 250,000/day; Pro/Enterprise raise both. The provider rate-limits itself and backs off on burst 429s, but fails fast when the daily quota is exhausted. |
 
 ## Interpreting 403 errors

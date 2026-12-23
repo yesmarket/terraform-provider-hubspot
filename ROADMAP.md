@@ -131,7 +131,8 @@ automation).
 |---|---|---|
 | `hubspot_workflow` (raw JSON flow graph, `revisionId` optimistic locking) | Automation v4 (**beta**) | ✅ shipped |
 | `data.hubspot_workflow` (lookup by flow ID or exact name) | Automation v4 (**beta**) | ✅ shipped |
-| Migrate `hubspot_workflow` to the Automation Workflows API | Workflows `2027-03-beta` (**beta**) | ⚠️ needed before 2027-03-30 |
+| `hubspot_workflow_v2` (new builder; raw JSON definition, async publish) | Workflows `2027-03-beta` (**beta**) | ✅ shipped |
+| Migration path from `hubspot_workflow` to `hubspot_workflow_v2` (guide, data source) | Workflows `2027-03-beta` (**beta**) | ⚠️ needed before 2027-03-30 |
 
 HubSpot's new **Automation Workflows API** (`/automation/workflows/2027-03-beta/workflows`,
 public beta since the 2026-09 release) "replaces the legacy v2, v3, and v4

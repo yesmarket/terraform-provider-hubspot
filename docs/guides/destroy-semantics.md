@@ -26,6 +26,7 @@ returns an actionable error instead.
 | `hubspot_dashboard` | **Archives** the dashboard | Restorable in HubSpot. The reports on it are not affected. |
 | `hubspot_report` | **Archives** the report | Restorable in HubSpot — imported reports too; use a `removed` block with `destroy = false` to stop managing one without archiving it. |
 | `hubspot_workflow` | **Deletes** the workflow (moves it to HubSpot's deleted state) | Enrolled objects are unenrolled. Restorable in the HubSpot UI within 90 days. |
+| `hubspot_workflow_v2` | **Unpublishes, then archives** the workflow | Archiving needs the workflows delete scope. Without it destroy fails and the workflow is left unpublished; add the scope or `terraform state rm` it. |
 | `hubspot_association` | **Removes every association** between the two records, then confirms it is gone | The records themselves are untouched. The resource owns the record pair, so labels or associations added to the pair in HubSpot are removed too. |
 | `hubspot_crm_record` | **Archives** the record (HubSpot's recycle bin, restorable), then confirms it is no longer served | With `gdpr_delete_on_destroy = true` (contacts only) the contact is **permanently deleted** instead. A record adopted through an `id_property` upsert is archived too, although Terraform did not create it. Changing the `id_property` value replaces the record. |
 | `hubspot_company_currency` | **Nothing in HubSpot** — removes it from state, with a warning | A portal always has a company currency and HubSpot has no way to unset it; it stays whatever it was. |

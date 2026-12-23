@@ -338,7 +338,8 @@ func (r *workflowV2Resource) Delete(ctx context.Context, req resource.DeleteRequ
 		var apiErr *client.APIError
 		if errors.As(err, &apiErr) && apiErr.StatusCode == http.StatusForbidden {
 			detail += "\n\nArchiving needs the workflows delete scope (workflows.delete or workflows.all.delete). " +
-				"Add it, or run `terraform state rm` to leave the workflow in HubSpot."
+				"Add it, or run `terraform state rm` to leave the workflow in HubSpot. A published workflow has " +
+				"already been unpublished."
 		}
 		resp.Diagnostics.AddError("Unable to delete HubSpot workflow", detail)
 	}

@@ -139,3 +139,27 @@ func TestAccWorkflowV2_archiveDenied(t *testing.T) {
 		},
 	})
 }
+
+// A workflow removed outside Terraform, whether archived or gone, is planned
+// for re-creation.
+func TestAccWorkflowV2_disappears(t *testing.T) {
+	for name, remove := range map[string]func(*fakeWorkflowsV2){
+		"archived": func(w *fakeWorkflowsV2) { w.flows["9001"]["archived"] = true },
+		"gone":     func(w *fakeWorkflowsV2) { delete(w.flows, "9001") },
+	} {
+		t.Run(name, func(t *testing.T) {
+			f, srv := newFakeHubSpot(t)
+			resource.UnitTest(t, resource.TestCase{
+				ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+				Steps: []resource.TestStep{
+					{Config: workflowV2Config(srv.URL, "Vanishing", "v1", false)},
+					{
+						PreConfig:          func() { f.setWorkflowsV2(remove) },
+						RefreshState:       true,
+						ExpectNonEmptyPlan: true,
+					},
+				},
+			})
+		})
+	}
+}
